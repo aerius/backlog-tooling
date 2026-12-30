@@ -1,0 +1,18 @@
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directories:
+      - "/api"
+      - "/frontend"
+    schedule:
+      interval: "monthly"
+    groups:
+      npm-minor-and-patch:
+        applies-to: "version-updates"
+        update-types:
+          - "patch"
+          - "minor"
+    ignore:
+      # Keep the Node types on the Node version the project targets (@tsconfig/node22)
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
